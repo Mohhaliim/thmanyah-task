@@ -45,6 +45,54 @@ export async function getPodcasts() {
   }
 }
 
+// Search podcasts with pagination
+export async function searchPodcasts(
+  searchTerm: string,
+  page: number = 1,
+  limit: number = 12
+) {
+  try {
+    const skip = (page - 1) * limit;
+
+    // Search by name or artist
+    const [podcasts, total] = await Promise.all([
+      prisma.podcast.findMany({
+        where: {
+          OR: [
+            { name: { contains: searchTerm, mode: "insensitive" } },
+            { artist: { contains: searchTerm, mode: "insensitive" } },
+          ],
+        },
+        orderBy: { createdAt: "desc" },
+        skip,
+        take: limit,
+      }),
+      prisma.podcast.count({
+        where: {
+          OR: [
+            { name: { contains: searchTerm, mode: "insensitive" } },
+            { artist: { contains: searchTerm, mode: "insensitive" } },
+          ],
+        },
+      }),
+    ]);
+
+    return {
+      podcasts: podcasts.map((podcast) => ({
+        ...podcast,
+        itunesId: Number(podcast.itunesId),
+      })),
+      total,
+      page,
+      totalPages: Math.ceil(total / limit),
+      hasMore: skip + podcasts.length < total,
+    };
+  } catch (error) {
+    console.error("Error searching podcasts:", error);
+    throw error;
+  }
+}
+
 // Get single podcast by iTunes ID
 export async function getPodcastByItunesId(itunesId: number) {
   try {

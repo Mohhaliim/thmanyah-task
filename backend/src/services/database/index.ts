@@ -9,4 +9,5 @@ export {
   getPodcasts,
   getPodcastByItunesId,
   deleteAllPodcasts,
+  searchPodcasts,
 } from "./podcasts-prisma";

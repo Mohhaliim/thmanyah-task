@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: podcast_search
     ports:
-      - "5433:5432"  # Changed host port to 5433 to avoid conflict
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -20,38 +20,48 @@ services:
     networks:
       - podcast-network
 
-  # Backend API (Fastify + Prisma)
+  # Backend API (Fastify + Prisma) - Development Mode
   backend:
     build:
       context: ./backend
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.dev
     container_name: podcast-backend
     restart: unless-stopped
     environment:
-      NODE_ENV: production
+      NODE_ENV: development
       DATABASE_URL: postgresql://postgres:postgres@db:5432/podcast_search?schema=public
       PORT: 3001
     ports:
       - "3001:3001"
+    volumes:
+      # Mount source code for hot reload
+      - ./backend:/app
+      - /app/node_modules
+      - /app/dist
     depends_on:
       db:
         condition: service_healthy
-    command: sh -c "npx prisma db push && npm start"
+    command: sh -c "npx prisma db push && npm run dev"
     networks:
       - podcast-network
 
-  # Frontend (Next.js)
+  # Frontend (Next.js) - Development Mode with Hot Reload
   frontend:
     build:
       context: ./frontend
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.dev
     container_name: podcast-frontend
     restart: unless-stopped
     environment:
-      NODE_ENV: production
+      NODE_ENV: development
       NEXT_PUBLIC_API_URL: http://localhost:3001
     ports:
       - "3000:3000"
+    volumes:
+      # Mount source code for hot reload
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
     depends_on:
       - backend
     networks:

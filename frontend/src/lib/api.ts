@@ -2,13 +2,17 @@ import { SearchResponse, PodcastDetailed } from '@/types/podcast';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
-export async function searchPodcasts(searchTerm: string): Promise<SearchResponse> {
+export async function searchPodcasts(
+  searchTerm: string,
+  page: number = 1,
+  limit: number = 12
+): Promise<SearchResponse> {
   if (!searchTerm.trim()) {
     throw new Error('Search term cannot be empty');
   }
 
   try {
-    const url = `${API_BASE_URL}/api/search?term=${encodeURIComponent(searchTerm)}`;
+    const url = `${API_BASE_URL}/api/search?term=${encodeURIComponent(searchTerm)}&page=${page}&limit=${limit}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {

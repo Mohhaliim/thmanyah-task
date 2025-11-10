@@ -1,23 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f9fafb;
-  --foreground: #111827;
+  /* Very dark background with navy/blue-purple tones */
+  --background: hsl(240 30% 8%);
+  --foreground: hsl(0 0% 98%);
+
+  /* Neon Color Palette */
+  --neon-cyan: hsl(193 100% 50%);
+  --neon-purple: hsl(280 100% 70%);
+  --neon-magenta: hsl(330 100% 60%);
+  --neon-blue: hsl(217 91% 60%);
+  --neon-green: hsl(142 76% 36%);
+
+  /* Card/UI Elements */
+  --card: hsl(240 10% 8%);
+  --border: hsl(240 10% 15%);
+  --muted: hsl(240 5% 20%);
+  --muted-foreground: hsl(240 5% 64.9%);
+  --primary: hsl(193 100% 50%);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-purple: var(--neon-purple);
+  --color-neon-magenta: var(--neon-magenta);
+  --color-neon-blue: var(--neon-blue);
+  --color-neon-green: var(--neon-green);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-heading: var(--font-orbitron), system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
 }
 
+/* Custom Animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -34,7 +60,8 @@ body {
 }
 
 @keyframes pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
@@ -44,4 +71,116 @@ body {
 
 .animate-pulse-custom {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Neon Glow Pulse */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px hsl(193 100% 50% / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(193 100% 50% / 0.8);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Float Animation */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Slow Rotation */
+@keyframes rotate-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rotate-slow {
+  animation: rotate-slow 20s linear infinite;
+}
+
+/* Pulse Glow */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Slide Up */
+@keyframes slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out forwards;
+}
+
+/* Utility Classes */
+.font-heading {
+  font-family: var(--font-orbitron), system-ui, sans-serif;
+}
+
+.text-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--neon-cyan),
+    var(--neon-purple),
+    var(--neon-magenta)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.neon-glow-cyan {
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+}
+
+.neon-glow-purple {
+  box-shadow: 0 0 30px rgba(187, 51, 255, 0.5);
+}
+
+.neon-glow-magenta {
+  box-shadow: 0 0 30px rgba(255, 0, 153, 0.5);
 }

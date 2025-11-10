@@ -25,8 +25,11 @@ export interface PodcastDetailed {
 
 export interface SearchResponse {
   message: string;
-  count: number;
   podcasts: Podcast[];
+  total: number;
+  page: number;
+  totalPages: number;
+  hasMore: boolean;
 }
 
 export interface SearchError {
