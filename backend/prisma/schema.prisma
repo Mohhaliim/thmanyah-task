@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Podcast {
+  id          Int      @id @default(autoincrement())
+  itunesId    BigInt   @unique @map("itunes_id")
+  name        String
+  artist      String
+  artworkUrl  String?  @map("artwork_url")
+  feedUrl     String?  @map("feed_url")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("podcasts")
+}
