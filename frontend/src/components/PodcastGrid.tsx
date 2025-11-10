@@ -1,0 +1,31 @@
+import { Podcast } from "@/types/podcast";
+import PodcastCard from "./PodcastCard";
+
+interface PodcastGridProps {
+  podcasts: Podcast[];
+  count?: number;
+  onPodcastClick: (itunesId: number) => void;
+}
+
+export default function PodcastGrid({ podcasts, count, onPodcastClick }: PodcastGridProps) {
+  return (
+    <div className="w-full">
+      {/* Results count */}
+      {count !== undefined && (
+        <div className="mb-6">
+          <p className="text-gray-600 text-sm">
+            Found <span className="font-semibold text-gray-900">{count}</span>{" "}
+            podcast{count !== 1 ? "s" : ""}
+          </p>
+        </div>
+      )}
+
+      {/* Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        {podcasts.map((podcast) => (
+          <PodcastCard key={podcast.id} podcast={podcast} onClick={onPodcastClick} />
+        ))}
+      </div>
+    </div>
+  );
+}
